@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ফুলবাগ Phulban — ফুলে ভরা একটি ওয়েব বাগান</title>
+  <meta name="description" content="Phulban — a premium pink-to-red velvet web garden. Procedurally blooming flowers: গোলাপ, সূর্যমুখী, পদ্ম, গন্ধরাজ, চন্দ্রমল্লিকা — প্রতিটি ফুলের সাথে তার নিজের ভাষা।" />
+  <meta property="og:title" content="ফুলবাগ Phulban — ফুলে ভরা একটি ওয়েব বাগান 🌹" />
+  <meta property="og:description" content="Scroll করুন — প্রতিটি ফুল আপনার চোখের সামনে ফুটবে। Velvet Rose প্যালেটে একটি প্রিমিয়াম ওয়েব বাগান।" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Noto+Serif+Bengali:wght@400;600;700&family=Jost:wght@300;400;500&family=Hind+Siliguri:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Falling petals canvas -->
+  <canvas id="petals" aria-hidden="true"></canvas>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="flower-stage hero-stage" data-hero-flower>
+        <div class="flower-glow"></div>
+        <!-- rose injected here -->
+      </div>
+      <p class="hero-eyebrow">একটি ওয়েব বাগান</p>
+      <h1 class="hero-title">Phulban <span class="bn">ফুলবাগ</span></h1>
+      <p class="hero-sub">
+        যেখানে প্রতিটি ফুল কোডে জন্মায়, পাপড়ি একে একে খোলে —
+        <em>আপনার স্ক্রলের তালে তালে।</em>
+      </p>
+      <a href="#garden" class="hero-cta">বাগানে নামুন
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= GARDEN INTRO ================= -->
+  <section class="intro" id="garden">
+    <p class="intro-quote">
+      “প্রতিটি ফুলের একটা ভাষা আছে — <br class="br-sm" />
+      বাগান শুধু সেগুলো শুনানোর জায়গা।”
+    </p>
+    <p class="intro-note">নিচে স্ক্রল করুন — প্রতিটি ফুল আপনার চোখের সামনেই ফুটবে ✿</p>
+  </section>
+
+  <!-- ================= FLOWERS ================= -->
+  <section class="flower-section" data-side="left">
+    <div class="flower-stage" data-flower="sunflower">
+      <div class="flower-glow glow-gold"></div>
+    </div>
+    <div class="flower-text">
+      <p class="f-index">০১ · সূর্যের মুখ</p>
+      <h2 class="f-name">সূর্যমুখী <span class="f-en">Sunflower</span></h2>
+      <p class="f-language">ফুলের ভাষা — <b>আশা ও ভরসা</b></p>
+      <p class="f-desc">
+        যে-সূর্য ডুবে যায়, সে-ই কিন্তু আবার ওঠে। সূর্যমুখী সারাদিন আলোর পেছনে ঘোরে —
+        শেখায়, অন্ধকার যত গভীর হোক, মুখ সবসময় আলোর দিকে রাখতে।
+      </p>
+    </div>
+  </section>
+
+  <section class="flower-section" data-side="right">
+    <div class="flower-stage" data-flower="lotus">
+      <div class="flower-glow"></div>
+    </div>
+    <div class="flower-text">
+      <p class="f-index">০২ · জলের কোলে</p>
+      <h2 class="f-name">পদ্ম <span class="f-en">Lotus</span></h2>
+      <p class="f-language">ফুলের ভাষা — <b>পবিত্রতা ও নতুন শুরু</b></p>
+      <p class="f-desc">
+        কাদার ভেতর থেকেই জন্মায় সবচেয়ে পবিত্র সৌন্দর্য। পদ্ম শেখায় —
+        কোথায় জন্ম তার ওপর নয়, কোথায় ফোটা তার ওপরেই তোমার গল্প।
+      </p>
+    </div>
+  </section>
+
+  <section class="flower-section" data-side="left">
+    <div class="flower-stage" data-flower="jasmine">
+      <div class="flower-glow glow-silver"></div>
+    </div>
+    <div class="flower-text">
+      <p class="f-index">০৩ · রাতের সুবাস</p>
+      <h2 class="f-name">গন্ধরাজ <span class="f-en">Jasmine</span></h2>
+      <p class="f-language">ফুলের ভাষা — <b>বিশুদ্ধ ভালোবাসা</b></p>
+      <p class="f-desc">
+        ছোট সাদা ফুল, কিন্তু সুবাসে রাজা — সন্ধ্যা নামলেই পুরো বাগান ভরে যায়
+        তার মিষ্টি ডাকে। গন্ধরাজ হলো সাদা কাগজে লেখা মিষ্টি কথা।
+      </p>
+    </div>
+  </section>
+
+  <section class="flower-section" data-side="right">
+    <div class="flower-stage" data-flower="chrysanthemum">
+      <div class="flower-glow"></div>
+    </div>
+    <div class="flower-text">
+      <p class="f-index">০৪ · শরতের হাসি</p>
+      <h2 class="f-name">চন্দ্রমল্লিকা <span class="f-en">Chrysanthemum</span></h2>
+      <p class="f-language">ফুলের ভাষা — <b>দীর্ঘস্থায়ী আনন্দ</b></p>
+      <p class="f-desc">
+        অন্য ফুল শেষ হয়ে যাওয়ার শরতেও চন্দ্রমল্লিকা হাসে সবচেয়ে জোরে।
+        হাজার পাপড়ির এই ফুল বলে — সুন্দর জিনিসের ভয় নেই, সময়ের।
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING ================= -->
+  <section class="closing">
+    <div class="flower-stage closing-stage" data-flower="rose">
+      <div class="flower-glow"></div>
+    </div>
+    <h2 class="closing-title">নিজের একটা বাগান <span class="bn">গড়ে তুলুন</span></h2>
+    <p class="closing-sub">
+      প্রতিদিন একটা করে ফুল ফোটান — ভালো লাগার জিনিসগুলোই জীবনের বাগান।
+    </p>
+    <footer>
+      <p>🌹 Phulban · a fun project by <a href="https://github.com/mdshahinbabu299" target="_blank" rel="noopener">mdshahinbabu299</a></p>
+      <p class="credit">Procedural SVG flowers · no images, only code</p>
+    </footer>
+  </section>
+
+  <script src="js/flowers.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
