@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1067" viewBox="0 0 1600 1067">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#070d0f"/>
+    <stop offset="60%" stop-color="#0c1a1a"/>
+    <stop offset="100%" stop-color="#0a1416"/>
+  </linearGradient>
+  <radialGradient id="moon" cx="50%" cy="42%" r="55%">
+    <stop offset="0%" stop-color="#22423c"/>
+    <stop offset="100%" stop-color="#0c1a1a"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#d8efe6" stop-opacity="0.32"/>
+    <stop offset="100%" stop-color="#d8efe6" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="pet" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#d8efe6"/>
+    <stop offset="100%" stop-color="#54706a"/>
+  </linearGradient>
+  <radialGradient id="core" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#d8efe6" stop-opacity="0.85"/>
+    <stop offset="100%" stop-color="#54706a" stop-opacity="0.4"/>
+  </radialGradient>
+</defs>
+<rect width="1600" height="1067" fill="url(#bg)"/>
+<rect width="1600" height="1067" fill="url(#moon)"/>
+<circle cx="800" cy="533.5" r="544" fill="url(#glow)"/>
+<ellipse cx="869.0" cy="533.5" rx="39.1" ry="17.3" transform="rotate(0.0 869.0 533.5)" fill="url(#pet)" opacity="0.9"/><ellipse cx="843.0" cy="587.4" rx="39.1" ry="17.3" transform="rotate(51.4 843.0 587.4)" fill="url(#pet)" opacity="0.9"/><ellipse cx="784.6" cy="600.8" rx="39.1" ry="17.3" transform="rotate(102.9 784.6 600.8)" fill="url(#pet)" opacity="0.9"/><ellipse cx="737.8" cy="563.4" rx="39.1" ry="17.3" transform="rotate(154.3 737.8 563.4)" fill="url(#pet)" opacity="0.9"/><ellipse cx="737.8" cy="503.6" rx="39.1" ry="17.3" transform="rotate(205.7 737.8 503.6)" fill="url(#pet)" opacity="0.9"/><ellipse cx="784.6" cy="466.2" rx="39.1" ry="17.3" transform="rotate(257.1 784.6 466.2)" fill="url(#pet)" opacity="0.9"/><ellipse cx="843.0" cy="479.6" rx="39.1" ry="17.3" transform="rotate(308.6 843.0 479.6)" fill="url(#pet)" opacity="0.9"/><ellipse cx="845.0" cy="533.5" rx="25.5" ry="11.3" transform="rotate(0.0 845.0 533.5)" fill="url(#pet)" opacity="0.9"/><ellipse cx="813.9" cy="576.3" rx="25.5" ry="11.3" transform="rotate(72.0 813.9 576.3)" fill="url(#pet)" opacity="0.9"/><ellipse cx="763.6" cy="560.0" rx="25.5" ry="11.3" transform="rotate(144.0 763.6 560.0)" fill="url(#pet)" opacity="0.9"/><ellipse cx="763.6" cy="507.0" rx="25.5" ry="11.3" transform="rotate(216.0 763.6 507.0)" fill="url(#pet)" opacity="0.9"/><ellipse cx="813.9" cy="490.7" rx="25.5" ry="11.3" transform="rotate(288.0 813.9 490.7)" fill="url(#pet)" opacity="0.9"/><circle cx="800" cy="533.5" r="46" fill="url(#core)"/>
+<text x="800" y="1033" text-anchor="middle" font-family="serif" font-size="26" fill="#8fa8a0" opacity="0.75">রজনীগন্ধা · Tuberose — placeholder photo</text>
+</svg>

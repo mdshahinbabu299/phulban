@@ -3,127 +3,195 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ফুলবাগ Phulban — ফুলে ভরা একটি ওয়েব বাগান</title>
-  <meta name="description" content="Phulban — a premium pink-to-red velvet web garden. Procedurally blooming flowers: গোলাপ, সূর্যমুখী, পদ্ম, গন্ধরাজ, চন্দ্রমল্লিকা — প্রতিটি ফুলের সাথে তার নিজের ভাষা।" />
-  <meta property="og:title" content="ফুলবাগ Phulban — ফুলে ভরা একটি ওয়েব বাগান 🌹" />
-  <meta property="og:description" content="Scroll করুন — প্রতিটি ফুল আপনার চোখের সামনে ফুটবে। Velvet Rose প্যালেটে একটি প্রিমিয়াম ওয়েব বাগান।" />
+  <title>ফুলবাগান — Phulban Night Garden</title>
+  <meta name="description" content="একটু থামো, শ্বাস নাও। রাতের একটি শান্ত ফুলবাগান — যেখানে ফুল ফোটে চোখের সামনে, আর মন বিশ্রাম পায়। A calm night garden experience." />
+  <meta name="theme-color" content="#070d0f" />
+  <meta property="og:title" content="ফুলবাগান — Phulban Night Garden 🌙" />
+  <meta property="og:description" content="একটু থামো, শ্বাস নাও। রাতের শান্ত একটি ডিজিটাল বাগান।" />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Noto+Serif+Bengali:wght@400;600;700&family=Jost:wght@300;400;500&family=Hind+Siliguri:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hind+Siliguri:wght@300;400;500&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Falling petals canvas -->
-  <canvas id="petals" aria-hidden="true"></canvas>
+  <!-- Fireflies / pollen -->
+  <canvas id="fireflies" aria-hidden="true"></canvas>
 
-  <!-- ================= HERO ================= -->
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <div class="flower-stage hero-stage" data-hero-flower>
-        <div class="flower-glow"></div>
-        <!-- rose injected here -->
+  <!-- Sound toggle -->
+  <button id="soundToggle" class="sound-toggle" aria-label="শব্দ চালু বা বন্ধ করুন" aria-pressed="false">
+    <span id="soundIcon" aria-hidden="true">🔇</span>
+  </button>
+
+  <!-- ================= INTRO ================= -->
+  <section class="intro" id="intro">
+    <div class="intro-inner">
+      <div class="intro-flower" id="introFlower" aria-hidden="true">
+        <div class="intro-glow"></div>
+        <svg viewBox="-100 -100 200 200" class="intro-svg">
+          <g id="introPetals"></g>
+          <circle r="12" fill="#0e2b26"/>
+          <circle r="5" fill="#bfe8d8"/>
+        </svg>
       </div>
-      <p class="hero-eyebrow">একটি ওয়েব বাগান</p>
-      <h1 class="hero-title">Phulban <span class="bn">ফুলবাগ</span></h1>
-      <p class="hero-sub">
-        যেখানে প্রতিটি ফুল কোডে জন্মায়, পাপড়ি একে একে খোলে —
-        <em>আপনার স্ক্রলের তালে তালে।</em>
-      </p>
-      <a href="#garden" class="hero-cta">বাগানে নামুন
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
-      </a>
+      <h1 class="intro-title">ফুলবাগান</h1>
+      <p class="intro-line">একটু থামো, শ্বাস নাও</p>
+      <p class="intro-sub">a night garden for a restless mind</p>
+      <button id="enterBtn" class="enter-btn">প্রবেশ করো</button>
     </div>
   </section>
 
-  <!-- ================= GARDEN INTRO ================= -->
-  <section class="intro" id="garden">
-    <p class="intro-quote">
-      “প্রতিটি ফুলের একটা ভাষা আছে — <br class="br-sm" />
-      বাগান শুধু সেগুলো শুনানোর জায়গা।”
-    </p>
-    <p class="intro-note">নিচে স্ক্রল করুন — প্রতিটি ফুল আপনার চোখের সামনেই ফুটবে ✿</p>
-  </section>
+  <!-- ================= GARDEN ================= -->
+  <main id="garden">
 
-  <!-- ================= FLOWERS ================= -->
-  <section class="flower-section" data-side="left">
-    <div class="flower-stage" data-flower="sunflower">
-      <div class="flower-glow glow-gold"></div>
-    </div>
-    <div class="flower-text">
-      <p class="f-index">০১ · সূর্যের মুখ</p>
-      <h2 class="f-name">সূর্যমুখী <span class="f-en">Sunflower</span></h2>
-      <p class="f-language">ফুলের ভাষা — <b>আশা ও ভরসা</b></p>
-      <p class="f-desc">
-        যে-সূর্য ডুবে যায়, সে-ই কিন্তু আবার ওঠে। সূর্যমুখী সারাদিন আলোর পেছনে ঘোরে —
-        শেখায়, অন্ধকার যত গভীর হোক, মুখ সবসময় আলোর দিকে রাখতে।
-      </p>
-    </div>
-  </section>
+    <section class="garden-gate" aria-hidden="false">
+      <p class="gate-line">আস্তে হাঁটো — প্রতিটি ফুল তোমার জন্য অপেক্ষা করছে</p>
+      <div class="gate-divider" aria-hidden="true"></div>
+    </section>
 
-  <section class="flower-section" data-side="right">
-    <div class="flower-stage" data-flower="lotus">
-      <div class="flower-glow"></div>
-    </div>
-    <div class="flower-text">
-      <p class="f-index">০২ · জলের কোলে</p>
-      <h2 class="f-name">পদ্ম <span class="f-en">Lotus</span></h2>
-      <p class="f-language">ফুলের ভাষা — <b>পবিত্রতা ও নতুন শুরু</b></p>
-      <p class="f-desc">
-        কাদার ভেতর থেকেই জন্মায় সবচেয়ে পবিত্র সৌন্দর্য। পদ্ম শেখায় —
-        কোথায় জন্ম তার ওপর নয়, কোথায় ফোটা তার ওপরেই তোমার গল্প।
-      </p>
-    </div>
-  </section>
+    <!-- Flower articles injected in order; images with real aspect ratios -->
+    <article class="flower reveal" data-index="0">
+      <div class="flower-media">
+        <button class="flower-btn" data-flower="0" aria-haspopup="dialog">
+          <img src="images/rose-800.svg" srcset="images/rose-800.svg 800w, images/rose-1600.svg 1600w"
+               sizes="(min-width: 900px) 45vw, 92vw" width="1600" height="1067"
+               alt="চাঁদের আলোয় ফোটা একটি গাঢ় লাল গোলাপ" />
+        </button>
+      </div>
+      <div class="flower-text">
+        <p class="f-num">০১ · ভালোবাসার ফুল</p>
+        <h2>গোলাপ <span class="f-en">Rose</span></h2>
+        <p class="f-lang">ফুলের ভাষা — <b>ভালোবাসা</b></p>
+        <p class="f-poem">কাঁটা থাকলেও এর গল্প নরম,<br />ভালোবাসা কখনো নিরীহ হয় না।</p>
+      </div>
+    </article>
 
-  <section class="flower-section" data-side="left">
-    <div class="flower-stage" data-flower="jasmine">
-      <div class="flower-glow glow-silver"></div>
-    </div>
-    <div class="flower-text">
-      <p class="f-index">০৩ · রাতের সুবাস</p>
-      <h2 class="f-name">গন্ধরাজ <span class="f-en">Jasmine</span></h2>
-      <p class="f-language">ফুলের ভাষা — <b>বিশুদ্ধ ভালোবাসা</b></p>
-      <p class="f-desc">
-        ছোট সাদা ফুল, কিন্তু সুবাসে রাজা — সন্ধ্যা নামলেই পুরো বাগান ভরে যায়
-        তার মিষ্টি ডাকে। গন্ধরাজ হলো সাদা কাগজে লেখা মিষ্টি কথা।
-      </p>
-    </div>
-  </section>
+    <article class="flower reveal alt" data-index="1">
+      <div class="flower-media">
+        <button class="flower-btn" data-flower="1" aria-haspopup="dialog">
+          <img src="images/lotus-800.svg" srcset="images/lotus-800.svg 800w, images/lotus-1600.svg 1600w"
+               sizes="(min-width: 900px) 45vw, 92vw" width="1600" height="1067"
+               alt="অন্ধকার জলে ভাসমান ফিকে গোলাপি পদ্ম" />
+        </button>
+      </div>
+      <div class="flower-text">
+        <p class="f-num">০২ · জলের ফুল</p>
+        <h2>পদ্ম <span class="f-en">Lotus</span></h2>
+        <p class="f-lang">ফুলের ভাষা — <b>পবিত্রতা</b></p>
+        <p class="f-poem">কাদা থেকে জন্মায় যে আলো,<br />তার নামই পদ্ম।</p>
+      </div>
+    </article>
 
-  <section class="flower-section" data-side="right">
-    <div class="flower-stage" data-flower="chrysanthemum">
-      <div class="flower-glow"></div>
-    </div>
-    <div class="flower-text">
-      <p class="f-index">০৪ · শরতের হাসি</p>
-      <h2 class="f-name">চন্দ্রমল্লিকা <span class="f-en">Chrysanthemum</span></h2>
-      <p class="f-language">ফুলের ভাষা — <b>দীর্ঘস্থায়ী আনন্দ</b></p>
-      <p class="f-desc">
-        অন্য ফুল শেষ হয়ে যাওয়ার শরতেও চন্দ্রমল্লিকা হাসে সবচেয়ে জোরে।
-        হাজার পাপড়ির এই ফুল বলে — সুন্দর জিনিসের ভয় নেই, সময়ের।
-      </p>
-    </div>
-  </section>
+    <article class="flower reveal" data-index="2">
+      <div class="flower-media">
+        <button class="flower-btn" data-flower="2" aria-haspopup="dialog">
+          <img src="images/gondhoraj-800.svg" srcset="images/gondhoraj-800.svg 800w, images/gondhoraj-1600.svg 1600w"
+               sizes="(min-width: 900px) 45vw, 92vw" width="1600" height="1067"
+               alt="রাতের অন্ধকারে সাদা গন্ধরাজ ফুলের থোকা" />
+        </button>
+      </div>
+      <div class="flower-text">
+        <p class="f-num">০৩ · সুবাসের রাজা</p>
+        <h2>গন্ধরাজ <span class="f-en">Night Jasmine</span></h2>
+        <p class="f-lang">ফুলের ভাষা — <b>বিশুদ্ধ ভালোবাসা</b></p>
+        <p class="f-poem">সন্ধ্যা নামলেই ডেকে যায় সে —<br />মিষ্টি, ছোট্ট, সাদা ডাকে।</p>
+      </div>
+    </article>
 
-  <!-- ================= CLOSING ================= -->
-  <section class="closing">
-    <div class="flower-stage closing-stage" data-flower="rose">
-      <div class="flower-glow"></div>
-    </div>
-    <h2 class="closing-title">নিজের একটা বাগান <span class="bn">গড়ে তুলুন</span></h2>
-    <p class="closing-sub">
-      প্রতিদিন একটা করে ফুল ফোটান — ভালো লাগার জিনিসগুলোই জীবনের বাগান।
-    </p>
-    <footer>
-      <p>🌹 Phulban · a fun project by <a href="https://github.com/mdshahinbabu299" target="_blank" rel="noopener">mdshahinbabu299</a></p>
-      <p class="credit">Procedural SVG flowers · no images, only code</p>
-    </footer>
-  </section>
+    <article class="flower reveal alt" data-index="3">
+      <div class="flower-media">
+        <button class="flower-btn" data-flower="3" aria-haspopup="dialog">
+          <img src="images/shiuli-800.svg" srcset="images/shiuli-800.svg 800w, images/shiuli-1600.svg 1600w"
+               sizes="(min-width: 900px) 45vw, 92vw" width="1600" height="1067"
+               alt="শিশিরভেজা ঘাসে ছড়ানো ছোট সাদা শিউলি ফুল" />
+        </button>
+      </div>
+      <div class="flower-text">
+        <p class="f-num">০৪ · ভোরের ফুল</p>
+        <h2>শিউলি <span class="f-en">Shiuli</span></h2>
+        <p class="f-lang">ফুলের ভাষা — <b>প্রথম প্রেম</b></p>
+        <p class="f-poem">ভোরের আলো নামার আগেই ঘাসে নেমে আসে —<br />শিউলি, শরতের প্রথম চিঠি।</p>
+      </div>
+    </article>
 
-  <script src="js/flowers.js"></script>
-  <script src="js/main.js"></script>
+    <article class="flower reveal" data-index="4">
+      <div class="flower-media">
+        <button class="flower-btn" data-flower="4" aria-haspopup="dialog">
+          <img src="images/sunflower-800.svg" srcset="images/sunflower-800.svg 800w, images/sunflower-1600.svg 1600w"
+               sizes="(min-width: 900px) 45vw, 92vw" width="1600" height="1067"
+               alt="নিস্তব্ধ রাতে সোনালি আভায় দাঁড়িয়ে থাকা সূর্যমুখী" />
+        </button>
+      </div>
+      <div class="flower-text">
+        <p class="f-num">০৫ · আলোর ফুল</p>
+        <h2>সূর্যমুখী <span class="f-en">Sunflower</span></h2>
+        <p class="f-lang">ফুলের ভাষা — <b>ভরসা</b></p>
+        <p class="f-poem">রাত যত গভীর, তার মুখ তত উঁচু —<br />সে জানে, ভোর আসবেই।</p>
+      </div>
+    </article>
+
+    <article class="flower reveal alt" data-index="5">
+      <div class="flower-media">
+        <button class="flower-btn" data-flower="5" aria-haspopup="dialog">
+          <img src="images/tuberose-800.svg" srcset="images/tuberose-800.svg 800w, images/tuberose-1600.svg 1600w"
+               sizes="(min-width: 900px) 45vw, 92vw" width="1600" height="1067"
+               alt="চাঁদের আলোয় ঝিকমিক করা সাদা রজনীগন্ধার ডাঁটা" />
+        </button>
+      </div>
+      <div class="flower-text">
+        <p class="f-num">০৬ · রাতের সাথী</p>
+        <h2>রজনীগন্ধা <span class="f-en">Tuberose</span></h2>
+        <p class="f-lang">ফুলের ভাষা — <b>মধুর সুবাস</b></p>
+        <p class="f-poem">রাত যত গহন, সুবাস তত গভীর —<br />রজনীগন্ধা শুধু রাতেই পুরো হয়।</p>
+      </div>
+    </article>
+
+    <!-- ================= BREATHING ================= -->
+    <section class="breathing reveal" id="breathing" aria-labelledby="breathTitle">
+      <h2 id="breathTitle">এক মিনিট, শুধু তুমি</h2>
+      <p class="breath-sub">বৃত্তটার সাথে শ্বাস নাও — চার সেকেন্ডে ভেতরে, চার সেকেন্ডে বাইরে।</p>
+      <div class="breath-stage">
+        <div class="breath-halo" aria-hidden="true"></div>
+        <div class="breath-circle" id="breathCircle" aria-hidden="true"></div>
+        <p class="breath-label" id="breathLabel" aria-live="polite">শুরু করো</p>
+      </div>
+      <div class="breath-controls">
+        <button id="breathBtn" class="breath-btn">শুরু করো</button>
+        <p class="breath-timer" id="breathTimer" role="timer"></p>
+      </div>
+    </section>
+
+    <!-- ================= ENDING ================= -->
+    <section class="ending" id="ending">
+      <div class="ending-inner">
+        <p class="ending-line">বাগান এখানেই শেষ,<br />কিন্তু শান্তি তোমার সাথে যাবে।</p>
+        <p class="ending-sub">ধীরে চোখ বন্ধ করো… ভালো থেকো। 🌙</p>
+      </div>
+      <footer id="credits"></footer>
+    </section>
+  </main>
+
+  <!-- ================= FLOWER DETAIL OVERLAY ================= -->
+  <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="ovName" hidden>
+    <div class="overlay-card" id="overlayCard">
+      <button id="overlayClose" class="overlay-close" aria-label="বন্ধ করুন">✕</button>
+      <img id="ovImg" src="" alt="" width="1600" height="1067" />
+      <div class="overlay-body">
+        <h2 id="ovName">—</h2>
+        <p class="f-en" id="ovEn"></p>
+        <p class="ov-lang" id="ovLang"></p>
+        <p class="ov-poem" id="ovPoem"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient audio (loaded only after Enter) -->
+  <audio id="ambient" loop preload="none">
+    <source src="audio/ambient-night.wav" type="audio/wav" />
+  </audio>
+
+  <script src="script.js"></script>
 </body>
 </html>

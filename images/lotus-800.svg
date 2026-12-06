@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="533" viewBox="0 0 800 533">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#070d0f"/>
+    <stop offset="60%" stop-color="#0c1a1a"/>
+    <stop offset="100%" stop-color="#0a1416"/>
+  </linearGradient>
+  <radialGradient id="moon" cx="50%" cy="42%" r="55%">
+    <stop offset="0%" stop-color="#22423c"/>
+    <stop offset="100%" stop-color="#0c1a1a"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffb3c6" stop-opacity="0.32"/>
+    <stop offset="100%" stop-color="#ffb3c6" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="pet" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ffb3c6"/>
+    <stop offset="100%" stop-color="#8a3a55"/>
+  </linearGradient>
+  <radialGradient id="core" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffb3c6" stop-opacity="0.85"/>
+    <stop offset="100%" stop-color="#8a3a55" stop-opacity="0.4"/>
+  </radialGradient>
+</defs>
+<rect width="800" height="533" fill="url(#bg)"/>
+<rect width="800" height="533" fill="url(#moon)"/>
+<circle cx="400" cy="266.5" r="272" fill="url(#glow)"/>
+<ellipse cx="469.0" cy="266.5" rx="39.1" ry="17.3" transform="rotate(0.0 469.0 266.5)" fill="url(#pet)" opacity="0.9"/><ellipse cx="443.0" cy="320.4" rx="39.1" ry="17.3" transform="rotate(51.4 443.0 320.4)" fill="url(#pet)" opacity="0.9"/><ellipse cx="384.6" cy="333.8" rx="39.1" ry="17.3" transform="rotate(102.9 384.6 333.8)" fill="url(#pet)" opacity="0.9"/><ellipse cx="337.8" cy="296.4" rx="39.1" ry="17.3" transform="rotate(154.3 337.8 296.4)" fill="url(#pet)" opacity="0.9"/><ellipse cx="337.8" cy="236.6" rx="39.1" ry="17.3" transform="rotate(205.7 337.8 236.6)" fill="url(#pet)" opacity="0.9"/><ellipse cx="384.6" cy="199.2" rx="39.1" ry="17.3" transform="rotate(257.1 384.6 199.2)" fill="url(#pet)" opacity="0.9"/><ellipse cx="443.0" cy="212.6" rx="39.1" ry="17.3" transform="rotate(308.6 443.0 212.6)" fill="url(#pet)" opacity="0.9"/><ellipse cx="445.0" cy="266.5" rx="25.5" ry="11.3" transform="rotate(0.0 445.0 266.5)" fill="url(#pet)" opacity="0.9"/><ellipse cx="413.9" cy="309.3" rx="25.5" ry="11.3" transform="rotate(72.0 413.9 309.3)" fill="url(#pet)" opacity="0.9"/><ellipse cx="363.6" cy="293.0" rx="25.5" ry="11.3" transform="rotate(144.0 363.6 293.0)" fill="url(#pet)" opacity="0.9"/><ellipse cx="363.6" cy="240.0" rx="25.5" ry="11.3" transform="rotate(216.0 363.6 240.0)" fill="url(#pet)" opacity="0.9"/><ellipse cx="413.9" cy="223.7" rx="25.5" ry="11.3" transform="rotate(288.0 413.9 223.7)" fill="url(#pet)" opacity="0.9"/><circle cx="400" cy="266.5" r="23" fill="url(#core)"/>
+<text x="400" y="516" text-anchor="middle" font-family="serif" font-size="13" fill="#8fa8a0" opacity="0.75">পদ্ম · Lotus — placeholder photo</text>
+</svg>
